@@ -1,3 +1,4 @@
+import configs.TestConfig;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,13 +15,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class HomePageTests {
     WebDriver driver;
+    TestConfig config = new TestConfig();
 
     private static final String BASE_URL = "https://bonigarcia.dev/selenium-webdriver-java";
 
     @BeforeEach
     void setup() {
         driver = new ChromeDriver();
-        driver.get(BASE_URL);
+        driver.get(config.getBaseUrl());
+       // driver.get(BASE_URL);
         driver.manage().window().maximize();
     }
 
